@@ -45,15 +45,15 @@ button{font-family:inherit}
   main{padding:0!important}
   #sheetwrap{border:0!important;box-shadow:none!important;padding:0!important}
   *:not(:has(#sheetwrap)):not(#sheetwrap):not(#sheetwrap *){display:none!important}   /* 출력물 외 화면 요소는 인쇄에서 완전히 제외(빈 페이지 방지) */
-  html,body{height:auto!important;min-height:0!important;overflow:visible!important}
+  html,body,*:has(#sheetwrap){height:auto!important;min-height:0!important;overflow:visible!important}   /* 100vh 최소높이가 만드는 빈 앞장 제거 */
   .pb{page-break-after:auto;page-break-inside:avoid;break-inside:avoid}
   .pb ~ .pb{page-break-before:always;break-before:page}
+  #sheetwrap.one{padding:12mm 10mm!important;zoom:.8}   /* 개별 현장 상세 출력: 여백 + A4 1장 */
   .pb{box-sizing:border-box;padding:10mm!important;margin:0!important}
   .pb:not(.wide){width:100%!important;max-width:none!important}
   .pb:not(.wide) .og{zoom:.8}   /* 상세 출력: A4 1장에 맞춤 */
   @page{size:A4;margin:0}   /* 여백 0 → 브라우저 머리글·바닥글(날짜·주소·쪽번호) 미출력, 여백은 .pb 패딩으로 */
-  @page wide{size:A4 landscape;margin:0}
-  .wide{page:wide;overflow:visible!important;width:297mm!important;max-width:297mm!important}
+  .wide{overflow:visible!important;width:297mm!important;max-width:297mm!important}
   .ln{table-layout:auto}
 }
 @media(max-width:760px){aside.nav{flex:0 0 100% !important;flex-direction:row !important;flex-wrap:wrap !important;padding:12px !important}main{padding:16px !important}}
@@ -304,6 +304,7 @@ button{font-family:inherit}
           </div>
         </div>
         <sc-if value="{{bulkSimple}}" hint-placeholder-val="{{false}}">
+        <style>@media print{@page{size:A4 landscape;margin:0}}</style>
         <div class="pb wide" style="margin:0 auto 28px;overflow-x:auto;max-width:100%">
           <div style="text-align:center;font-weight:700;font-size:19px;padding:6px 0 4px">현장소장 공사완료평가</div>
           <div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">총 {{bulkCount}}건</div>
@@ -318,6 +319,7 @@ button{font-family:inherit}
         </div>
         </sc-if>
         <sc-if value="{{bulkDetail}}" hint-placeholder-val="{{true}}">
+        <style>@media print{@page{size:A4 portrait;margin:0}}</style>
         <sc-for list="{{origSheets}}" as="o" hint-placeholder-count="2">
           <div class="pb" style="max-width:760px;margin:0 auto 28px">
             <table class="og" style="border-collapse:collapse;width:100%;table-layout:fixed">
@@ -369,7 +371,7 @@ button{font-family:inherit}
 
     <!-- 평가 상세 / PDF -->
     <sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
-      <section id="sheetwrap" class="card" style="padding:20px 22px">
+      <section id="sheetwrap" class="card one" style="padding:20px 22px">
         <div class="noprint" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px">
           <div style="font-weight:700;font-size:18px">평가 상세 · {{sel.addr}}</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
